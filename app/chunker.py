@@ -25,7 +25,8 @@ class DocumentChunker:
                     page=doc.page,
                     chunk_number=i,
                     text=chunk_text,
-                    word_count=len(chunk_text.split())
+                    word_count=len(chunk_text.split()),
+                    doc_type=doc.doc_type
                 ))
         logger.info(f"Generated {len(all_chunks)} chunks from {len(documents)} document pages.")
         return all_chunks

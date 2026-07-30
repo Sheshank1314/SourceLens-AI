@@ -15,14 +15,14 @@ class SemanticRetriever:
         self.embedder = embedder
         self.vector_store = vector_store
 
-    def retrieve(self, query: str, top_k: int = 5) -> List[RetrievedChunk]:
-        logger.info(f"Retrieving top {top_k} chunks for query: '{query}'")
+    def retrieve(self, query: str, top_k: int = 5, doc_type_filter: str = "All Documents") -> List[RetrievedChunk]:
+        logger.info(f"Retrieving top {top_k} chunks for query: '{query}' (Filter: {doc_type_filter})")
         
         # 1. Embed the query
         query_embedding = self.embedder.generate_query(query)
         
-        # 2. Search FAISS
-        raw_results = self.vector_store.search(query_embedding, top_k=top_k)
+        # 2. Search FAISS + BM25
+        raw_results = self.vector_store.search(query, query_embedding, top_k=top_k, doc_type_filter=doc_type_filter)
         
         # 3. Convert to typed objects
         retrieved_chunks = []

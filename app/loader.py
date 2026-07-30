@@ -53,6 +53,7 @@ class DocumentLoader:
                         source=file_path.name,
                         page=page_num + 1,
                         text=text,
+                        doc_type="Research Papers",
                         metadata={"file_size": file_path.stat().st_size}
                     ))
             logger.info(f"Extracted {len(doc)} pages from {file_path.name}")
@@ -67,10 +68,12 @@ class DocumentLoader:
             with open(file_path, "r", encoding="utf-8") as f:
                 text = f.read()
                 if text.strip():
+                    doc_type = "Markdown Guides" if file_path.suffix.lower() == ".md" else "TXT Guides"
                     docs.append(Document(
                         source=file_path.name,
                         page=1, # Default to page 1 for text files
                         text=text,
+                        doc_type=doc_type,
                         metadata={"file_size": file_path.stat().st_size}
                     ))
             logger.info(f"Extracted content from {file_path.name}")

@@ -7,6 +7,7 @@ class Document:
     source: str
     page: int
     text: str
+    doc_type: str = "Unknown"
     metadata: Optional[Dict[str, Any]] = None
 
 @dataclass
@@ -18,6 +19,7 @@ class Chunk:
     chunk_number: int
     text: str
     word_count: int
+    doc_type: str = "Unknown"
 
 @dataclass
 class RetrievedChunk:

@@ -8,3 +8,7 @@ pytest
 pandas
 numpy
 tqdm
+fpdf2
+rank_bm25
+streamlit
+torchvision

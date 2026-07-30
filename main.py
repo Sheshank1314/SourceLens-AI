@@ -35,14 +35,32 @@ def run_interactive(pipeline: SourceLensPipeline):
             question = input("\nEnter your question: ").strip()
             if not question:
                 continue
-            print(f"\n[SEARCH] Researching: '{question}'")
+            print("\nSelect Search Scope:")
+            print("1. All Documents")
+            print("2. Research Papers")
+            print("3. Markdown Guides")
+            print("4. TXT Guides")
+            scope_choice = input("Choice (1-4, default 1): ").strip()
+            
+            filter_map = {
+                "2": "Research Papers",
+                "3": "Markdown Guides",
+                "4": "TXT Guides"
+            }
+            doc_type_filter = filter_map.get(scope_choice, "All Documents")
+
+            print(f"\n[SEARCH] Researching: '{question}' (Scope: {doc_type_filter})")
             print("Please wait...\n")
-            answer = pipeline.query(question)
+            answer = pipeline.query(question, doc_type_filter=doc_type_filter)
             print(ResponseFormatter.format_console(answer))
             
-            export_choice = input("\n[E]xport to Markdown or [Enter] to continue? ").strip().lower()
-            if export_choice == 'e':
+            export_choice = input("\n[E]xport Report (M = Markdown, P = PDF) or [Enter] to continue? ").strip().lower()
+            if export_choice == 'm':
                 filename = ReportExporter.export_markdown(answer)
+                if filename:
+                    print(f"[SUCCESS] Report exported to {filename}")
+            elif export_choice == 'p':
+                filename = ReportExporter.export_pdf(answer)
                 if filename:
                     print(f"[SUCCESS] Report exported to {filename}")
             
@@ -74,6 +92,7 @@ def main():
     
     ask_parser = subparsers.add_parser("ask", help="Ask a question based on the documents.")
     ask_parser.add_argument("question", type=str, help="The question you want to ask")
+    ask_parser.add_argument("--filter", type=str, default="All Documents", help="Filter by doc_type (e.g., 'Research Papers')")
     
     subparsers.add_parser("interactive", help="Launch the interactive CLI menu.")
 
@@ -98,9 +117,9 @@ def main():
             print("\n[ERROR] No knowledge base found. Please run 'python main.py build' first.")
             sys.exit(1)
             
-        print(f"\n[SEARCH] Researching: '{args.question}'")
+        print(f"\n[SEARCH] Researching: '{args.question}' (Scope: {args.filter})")
         print("Please wait...\n")
-        answer = pipeline.query(args.question)
+        answer = pipeline.query(args.question, doc_type_filter=args.filter)
         print(ResponseFormatter.format_console(answer))
         
         filename = ReportExporter.export_markdown(answer)

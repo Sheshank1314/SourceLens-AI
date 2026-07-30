@@ -13,13 +13,13 @@ class ResearchEngine:
     def __init__(self, retriever: SemanticRetriever):
         self.retriever = retriever
 
-    def conduct_research(self, query: str, top_k: int = 5) -> Dict[str, Any]:
+    def conduct_research(self, query: str, top_k: int = 5, doc_type_filter: str = "All Documents") -> Dict[str, Any]:
         """
         Executes the research process and returns a payload containing 
         the formatted context and the raw retrieved chunks for citations.
         """
         logger.info("Research Engine starting investigation...")
-        retrieved = self.retriever.retrieve(query, top_k=top_k)
+        retrieved = self.retriever.retrieve(query, top_k=top_k, doc_type_filter=doc_type_filter)
         
         if not retrieved:
             logger.warning("No evidence retrieved. The Vector Store may be empty.")

@@ -69,13 +69,13 @@ class SourceLensPipeline:
         """Loads an existing FAISS index from disk."""
         return self.vector_store.load()
 
-    def query(self, question: str) -> Answer:
+    def query(self, question: str, doc_type_filter: str = "All Documents") -> Answer:
         """Executes the full RAG pipeline for a given user question."""
-        logger.info(f"Processing query: {question}")
+        logger.info(f"Processing query: {question} (Filter: {doc_type_filter})")
         t0 = time.time()
         
         # 1. Research Engine retrieves and formats context
-        research_result = self.research_engine.conduct_research(question, top_k=TOP_K)
+        research_result = self.research_engine.conduct_research(question, top_k=TOP_K, doc_type_filter=doc_type_filter)
         t_retrieval = time.time()
         
         context_string = research_result["context_string"]
@@ -140,5 +140,8 @@ class SourceLensPipeline:
             "chunks": len(self.vector_store.chunks),
             "embedding_dimension": self.vector_store.index.d,
             "vector_count": self.vector_store.index.ntotal,
-            "model": "all-MiniLM-L6-v2"
+            "embedding_model": "all-MiniLM-L6-v2",
+            "vector_store": "FAISS",
+            "retriever": "Hybrid (BM25 + FAISS)",
+            "llm": "Llama 3.3 70B"
         }
