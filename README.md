@@ -105,7 +105,7 @@ python main.py ask "What is Retrieval-Augmented Generation?"
 ![Home](docs/screenshots/home.png)
 
 ### Research Result
-![Research Result 1](docs/screenshots/research_01_query.png)
+![Research Result 1](docs/screenshots/Screenshot 2026-07-30 120027.png)
 ![Research Result 2](docs/screenshots/research_02_answer.png)
 ![Research Result 3](docs/screenshots/research_03_sources.png)
 ![Research Result 4](docs/screenshots/research_04_export.png)
