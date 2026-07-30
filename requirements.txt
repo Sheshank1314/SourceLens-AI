@@ -1,13 +1,10 @@
-langchain
-langchain-community
-langchain-text-splitters
 faiss-cpu
 sentence-transformers
 pymupdf
 python-dotenv
 groq
+rich
+pytest
 pandas
 numpy
-rich
 tqdm
-pytest

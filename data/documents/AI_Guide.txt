@@ -1,0 +1,5 @@
+Artificial Intelligence (AI) is intelligence demonstrated by machines, as opposed to the natural intelligence displayed by animals including humans.
+
+Retrieval-Augmented Generation (RAG) is a technique that grants generative artificial intelligence models information retrieval capabilities. It modifies interactions with a large language model (LLM) so that the model responds to user queries with reference to a specified set of documents.
+
+RAG prevents hallucinations by forcing the model to cite the retrieved context, making it a critical pattern in enterprise AI systems.

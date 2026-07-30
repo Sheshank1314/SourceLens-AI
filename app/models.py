@@ -31,6 +31,10 @@ class Answer:
     question: str
     answer: str
     confidence: str
+    confidence_reason: str
     evidence_summary: str
     sources: List[Dict[str, Any]]
-    limitations: str
+    limitations: Optional[str] = None
+    retrieval_time: float = 0.0
+    llm_time: float = 0.0
+    total_time: float = 0.0
