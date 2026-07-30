@@ -102,16 +102,16 @@ python main.py ask "What is Retrieval-Augmented Generation?"
 ## 📸 Screenshots
 
 ### Home
-![Home](docs/screenshots/home.png)
+![Home](docs/Screenshots/home.png)
 
 ### Research Result
-![Research Result 1](docs/screenshots/Screenshot 2026-07-30 120027.png)
-![Research Result 2](docs/screenshots/research_02_answer.png)
-![Research Result 3](docs/screenshots/research_03_sources.png)
-![Research Result 4](docs/screenshots/research_04_export.png)
+![Research Result 1](docs/Screenshots/research_01_query.png)
+![Research Result 2](docs/Screenshots/research_02_answer.png)
+![Research Result 3](docs/Screenshots/research_03_sources.png)
+![Research Result 4](docs/Screenshots/research_04_export.png)
 
 ### Knowledge Base
-![Knowledge Base](docs/screenshots/knowledge_base.png)
+![Knowledge Base](docs/Screenshots/knowledge_base.png)
 
 ## 📊 Sample Output
 ```text
