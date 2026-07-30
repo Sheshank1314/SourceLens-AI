@@ -65,7 +65,7 @@ graph TD
 
 ### 2. Installation
 ```bash
-git clone https://github.com/yourusername/SourceLens-AI.git
+git clone https://github.com/Sheshank1314/SourceLens-AI.git
 cd SourceLens-AI
 
 # Create virtual environment
