@@ -6,4 +6,5 @@ __pycache__/
 .idea/
 .vscode/
 vector_store/
-outputs/
+exports/
+*.log

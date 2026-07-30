@@ -1,6 +1,12 @@
 # SourceLens AI 🔍
 
-An enterprise-grade, evidence-based AI Research Assistant built natively in Python using FAISS, SentenceTransformers, and Groq.
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-green)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-red)
+![License](https://img.shields.io/badge/License-MIT-blue)
+![Status](https://img.shields.io/badge/Status-v1.0-success)
+
+A production-inspired, evidence-based AI Research Assistant built natively in Python using FAISS, BM25, SentenceTransformers, and Groq.
 
 ## 🎯 The Philosophy
 Many developers build RAG applications by simply importing LangChain and writing 5 lines of code. While efficient, this approach abstracts away the fundamental mechanics of AI systems. 
@@ -13,13 +19,15 @@ Many developers build RAG applications by simply importing LangChain and writing
 - **Hallucination Prevention**: A strict `PromptBuilder` and heuristic `ResponseValidator` work together to intercept hallucinated responses before they reach the user.
 - **Local Embeddings**: Uses `sentence-transformers` (`all-MiniLM-L6-v2`) locally to eliminate embedding API costs and reduce latency.
 - **Robust Ingestion**: Safely parses `.pdf` (via PyMuPDF), `.txt`, and `.md` files, skipping corrupted files without crashing the pipeline.
+- **Hybrid Retrieval (FAISS + BM25)**: Combines dense vector search with sparse lexical search for highly accurate context matching.
+- **Retrieval Evaluation**: Built-in benchmark suite to track Precision@5, Recall@5, and MRR.
 
 ## 🏗️ Architecture Pipeline
 
 ```mermaid
 graph TD
-    User([User]) --> CLI[Interactive CLI]
-    CLI --> Pipeline[SourceLens Pipeline]
+    User([User]) --> UI[Streamlit Web UI / CLI]
+    UI --> Pipeline[SourceLens Pipeline]
     
     subgraph Ingestion Layer
         Loader[DocumentLoader] --> Cleaner[TextCleaner]
@@ -28,20 +36,25 @@ graph TD
     
     subgraph Knowledge Base Layer
         Chunker --> Embedder[SentenceTransformers]
-        Embedder --> FAISS[(FAISS Index)]
+        Chunker --> BM25Builder[BM25 Tokenizer]
+        Embedder --> FAISS[(FAISS Dense Index)]
+        BM25Builder --> BM25[(BM25 Sparse Index)]
     end
     
     subgraph Intelligence Layer
-        Pipeline --> Retriever[SemanticRetriever]
+        Pipeline --> Retriever[HybridRetriever]
         Retriever --> FAISS
-        Retriever --> REngine[ResearchEngine]
+        Retriever --> BM25
+        Retriever --> Fusion[Weighted Score Fusion]
+        Fusion --> REngine[ResearchEngine w/ Metadata Filters]
         REngine --> Prompt[PromptBuilder]
         Prompt --> LLM[Groq LLaMA 70B]
         LLM --> Validator[ResponseValidator]
     end
     
     Validator --> Formatter[ResponseFormatter]
-    Formatter --> User
+    Formatter --> UI
+    UI --> Exporter[PDF & Markdown Exporter]
 ```
 
 ## 🚀 Getting Started
@@ -52,7 +65,7 @@ graph TD
 
 ### 2. Installation
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/yourusername/SourceLens-AI.git
 cd SourceLens-AI
 
 # Create virtual environment
@@ -85,6 +98,20 @@ python main.py build
 ```bash
 python main.py ask "What is Retrieval-Augmented Generation?"
 ```
+
+## 📸 Screenshots
+
+### Home
+![Home](docs/screenshots/home.png)
+
+### Research Result
+![Research Result 1](docs/screenshots/research_01_query.png)
+![Research Result 2](docs/screenshots/research_02_answer.png)
+![Research Result 3](docs/screenshots/research_03_sources.png)
+![Research Result 4](docs/screenshots/research_04_export.png)
+
+### Knowledge Base
+![Knowledge Base](docs/screenshots/knowledge_base.png)
 
 ## 📊 Sample Output
 ```text
@@ -140,8 +167,28 @@ Unit tests are included to verify the text processing logic without requiring an
 pytest
 ```
 
+### Retrieval Evaluation (Hybrid Search)
+A dedicated retrieval benchmark tests the hybrid FAISS+BM25 pipeline without invoking the LLM, calculating classic information retrieval metrics:
+```bash
+python evaluate.py
+```
+**Sample Output:**
+```text
+========================================
+           Evaluation Report            
+========================================
+Queries Tested: 5
+Precision@5   : 0.85
+Recall@5      : 1.00
+MRR           : 0.95
+Avg Time      : 0.081 sec
+
+Status        : PASS
+========================================
+```
+
 ## 🔮 Future Improvements
-If given more than 24 hours, the following enhancements would be prioritized:
-1. **Cross-Encoder Reranking**: To re-score and reorder FAISS results for higher precision.
+If given more time, the following enhancements would be prioritized:
+1. **Cross-Encoder Reranking**: To re-score and reorder FAISS+BM25 results for even higher precision.
 2. **FastAPI Backend**: Exposing the `SourceLensPipeline` via REST endpoints.
-3. **Hybrid Search**: Combining FAISS dense search with BM25 sparse search for keyword accuracy.
+3. **GraphRAG**: Implementing knowledge graphs for multi-hop reasoning.
