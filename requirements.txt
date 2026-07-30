@@ -1,0 +1,13 @@
+langchain
+langchain-community
+langchain-text-splitters
+faiss-cpu
+sentence-transformers
+pymupdf
+python-dotenv
+groq
+pandas
+numpy
+rich
+tqdm
+pytest

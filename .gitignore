@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Cache
+.pytest_cache/
+
+# FAISS Index
+vector_store/*.index
+vector_store/*.pkl
+
+# Output Files
+outputs/
